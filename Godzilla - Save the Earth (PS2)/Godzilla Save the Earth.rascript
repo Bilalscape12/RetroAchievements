@@ -279,13 +279,13 @@ function actionSurvivalRounds() => dword(0x6C588C)
 //          Updates during victory animation
 function actionModeScore() => dword(0x6C5894)
 
-// $6C58A8: Game [ASCII]
+// $6C58A8: Game [10 Bytes ASCII]
 //          fpm_01.bsf = Asteroid Field
 //          water.bsf = Undersea Battle
 //          otherwise Game.bsf
 function gameAscii(offset = 0) => 0x6C58A8 + offset
 
-// $6C58E8: Map/Arena [ASCII]
+// $6C58E8: Map/Arena [24 Bytes ASCII]
 //          New_Tokyo_Main_DAY = Tokyo
 //          NewYork_DAY = New York
 //          New_SF_Main_DAY = San Francisco
@@ -319,7 +319,7 @@ function gameAscii(offset = 0) => 0x6C58A8 + offset
 //          Night levels are found by removing the _DAY
 function mapArenaAscii(offset = 0) => 0x6C58E8 + offset
 
-// $6C5978: P1 character [ASCII]
+// $6C5978: P1 character [14 Bytes ASCII]
 //          godzilla2k
 //          godzilla90
 //          gigan
@@ -347,21 +347,21 @@ function p1CharacterAscii(offset = 0) => 0x6C5978 + offset
 //			does not reset on main menu, but does on char select
 function p1Exists() => byte(0x6C59DC)
 
-// $6C5A28: P2 character [ASCII]
+// $6C5A28: P2 character [14 Bytes ASCII]
 function p2CharacterAscii() => byte(0x6C5A28)
 
 // $6C5A8C: Player2 = there is a second character [ASCII]
 //          just check the first byte
 function p2Exists() => byte(0x6C5A8C)
 
-// $6C5AD8: P3 character [ASCII]
+// $6C5AD8: P3 character [14 Bytes ASCII]
 function p3CharacterAscii() => byte(0x6C5AD8)
 
 // $6C5B3C: Player3 = there is a third character [ASCII]
 //          just check the first byte
 function p3Exists() => byte(0x6C5B3C)
 
-// $6C5B88: P4 character [ASCII]
+// $6C5B88: P4 character [14 Bytes ASCII]
 function p4CharacterAscii() => byte(0x6C5B88)
 
 // $6C5BEC: Player4 = there is a fourth character [ASCII]
@@ -889,7 +889,7 @@ achievement(
 		((StringCompare(p1CharacterAscii(), MegalonId) && actionSurvivalRounds() == 8) || 
 		(StringCompare(p1CharacterAscii(), Mechagodzilla2Id) && actionSurvivalRounds() == 7) || 
 		(StringCompare(p1CharacterAscii(), DestoroyahId) && actionSurvivalRounds() == 7) || 
-		(StringCompare(p1CharacterAscii(), Mechagodzilla3Id) && actionSurvivalRounds() == 3))
+		(StringCompare(p1CharacterAscii(), Mechagodzilla3Id) && actionSurvivalRounds() == 10))
 )
 achievement(
 	title = "Osaka Cruncher", 
